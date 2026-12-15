@@ -1,0 +1,11 @@
+/tinycanvas
+*.db
+*.db-shm
+*.db-wal
+web/node_modules/
+web/test-results/
+web/playwright-report/
+.DS_Store
+site/dist/
+site/test-results/
+web/coverage/
