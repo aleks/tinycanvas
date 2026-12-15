@@ -84,6 +84,64 @@ test('create a nested flow, edit and move connected shapes, save, search and res
   await expect(page.getByRole('main').getByRole('link', { name: /Release/ })).toBeVisible()
 })
 
+test('full screen uses the window and retains the draft, camera and undo history', async ({
+  page,
+}) => {
+  const { button, create, add, item, surface } = controls(page)
+  await page.goto('/')
+  await create('Create your first project', 'Engineering')
+  await create('New board', 'Architecture')
+  await button('Edit board').click()
+  await add('Rectangle', 'Service', 450, 240)
+  await button('Zoom in').click()
+  const offset = () =>
+    item('Service').evaluate((el) => {
+      const area = el.closest('[role="region"]')!.getBoundingClientRect()
+      const rect = el.getBoundingClientRect()
+      return [rect.x - area.x - area.width / 2, rect.y - area.y - area.height / 2, rect.width]
+    })
+  const before = await offset()
+  await button('Full screen').click()
+  await expect(page.getByRole('navigation')).toHaveCount(0)
+  await expect(page.getByRole('heading')).toHaveCount(0)
+  const area = await surface.boundingBox()
+  expect(area!.width).toBe(page.viewportSize()!.width)
+  expect(area!.height).toBeGreaterThan(page.viewportSize()!.height - 110)
+  await expect.poll(offset).toEqual(before)
+  await add('Sticky note', 'Review', 850, 310)
+  await button('Exit full screen').click()
+  await expect(page.getByRole('heading', { name: 'Architecture' })).toBeVisible()
+  await expect.poll(offset).toEqual(before)
+  await button('Undo').click()
+  await expect(item('Review')).toHaveCount(0)
+  await button('Redo').click()
+  await button('Full screen').click()
+  await button('Save board').click()
+  await expect(button('Edit board')).toBeVisible()
+  await expect(item('Review')).toBeVisible()
+})
+
+test('mobile full screen keeps controls reachable and guards cancellation', async ({ page }) => {
+  const { button, create, add, item } = controls(page)
+  await page.setViewportSize({ width: 320, height: 640 })
+  await page.goto('/')
+  await create('Create your first project', 'Studio')
+  await create('New board', 'Ideas')
+  await button('Edit board').click()
+  await button('Full screen').click()
+  await add('Text', 'Keep draft', 155, 170)
+  for (const name of ['Exit full screen', 'Save board', 'Cancel', 'Fit to view']) {
+    await expect(button(name)).toBeInViewport({ ratio: 1 })
+  }
+  page.once('dialog', (d) => void d.dismiss())
+  await button('Cancel').click()
+  await expect(item('Keep draft')).toBeVisible()
+  page.once('dialog', (d) => void d.accept())
+  await button('Cancel').click()
+  await expect(button('Edit board')).toBeVisible()
+  await expect(item('Keep draft')).toHaveCount(0)
+})
+
 test('narrow dark workspace preserves a dirty board on navigation and concurrent update', async ({
   page,
   request,

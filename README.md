@@ -23,6 +23,9 @@ listener local: every connection can read and modify the whole workspace.
 ## Make a board
 
 1. Create a project, optionally a folder, then **New board** → **Edit board**.
+   Choose **Full screen** to use the whole browser window. **Exit full screen**
+   returns to the editor with your draft and undo history intact. Esc clears
+   the active tool or selection first, then exits full screen.
 2. Select Rectangle, Ellipse, Diamond, Text or Sticky note and click the canvas.
    Type a label. Double-click an item to edit its text later.
 3. Choose Arrow, then select the source and destination. Moving or resizing

@@ -6,3 +6,4 @@
 @import './styles/documents.css';
 @import './features/documents/location-picker.css';
 @import './styles/responsive.css';
+@import './features/documents/board-editor.css';

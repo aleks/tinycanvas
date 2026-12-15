@@ -199,8 +199,11 @@ function Workspace({ content, onChange, board }: Props & { board: Board }) {
       }
       return
     }
-    if (key === 'Escape') choose('select')
-    else if (onChange && (event.metaKey || event.ctrlKey) && key.toLowerCase() === 'z')
+    if (key === 'Escape') {
+      // Let the editor exit full screen only after cancelling the active tool.
+      if (tool === 'select' && !selection && !gesture.current) return
+      choose('select')
+    } else if (onChange && (event.metaKey || event.ctrlKey) && key.toLowerCase() === 'z')
       travel(event.shiftKey)
     else if ((key === 'Delete' || key === 'Backspace') && selection) erase()
     else if (key === 'Enter' && event.target === surface.current && drawing)

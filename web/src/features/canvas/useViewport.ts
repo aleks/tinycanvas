@@ -23,8 +23,20 @@ export function useViewport(items: Item[]) {
 
   useLayoutEffect(() => {
     const node = surface.current!
-    const measure = () => setSize({ width: node.clientWidth, height: node.clientHeight })
-    measure()
+    let width = node.clientWidth,
+      height = node.clientHeight
+    setSize({ width, height })
+    // Keep the same world point at the center when switching editor layouts.
+    // In fit mode, let the new dimensions determine both position and scale.
+    const measure = () => {
+      const dx = (node.clientWidth - width) / 2
+      const dy = (node.clientHeight - height) / 2
+      if (!dx && !dy) return
+      width = node.clientWidth
+      height = node.clientHeight
+      setSize({ width, height })
+      setView((previous) => previous && { ...previous, x: previous.x + dx, y: previous.y + dy })
+    }
     if (typeof ResizeObserver === 'undefined') return
     const observer = new ResizeObserver(measure)
     observer.observe(node)

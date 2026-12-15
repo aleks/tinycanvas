@@ -1,0 +1,63 @@
+.app-shell:has(.board-editor[data-expanded='true']) {
+  min-height: 0;
+  & > .sidebar,
+  & > .sidebar-scrim,
+  & > main > .topbar,
+  & > main > .error-banner {
+    display: none;
+  }
+  & > main {
+    margin: 0;
+  }
+  & .page-content {
+    max-width: none;
+    padding: 0;
+  }
+}
+
+.board-editor[data-expanded='true'] {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100dvh;
+  background: var(--surface);
+
+  & .page-heading {
+    margin: 0;
+    padding: 5px 8px;
+    justify-content: flex-end;
+  }
+  & .editor-canvas {
+    flex: 1;
+    min-height: 0;
+  }
+  & .tc-board {
+    height: 100%;
+    border: 0;
+    border-radius: 0;
+  }
+  & .inline-error {
+    order: 1;
+    padding: 8px;
+  }
+}
+
+@media (min-width: 800px) {
+  .board-editor[data-expanded='true'] {
+    & .page-heading {
+      position: absolute;
+      top: 0;
+      right: 0;
+      z-index: 1;
+    }
+    & .tc-bar:first-child {
+      padding-right: 370px;
+    }
+  }
+}
+
+@media (max-width: 640px) {
+  .expand-board span {
+    display: none;
+  }
+}
