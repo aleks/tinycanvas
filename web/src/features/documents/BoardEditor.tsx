@@ -16,7 +16,7 @@ export function BoardEditor({
   initial?: Revision
   onDirty: (dirty: boolean) => void
   onBusy: (busy: boolean) => void
-  saved: (node: DocNode) => void
+  saved: (node: DocNode, keepEditing: boolean) => void
   cancel: () => void
 }) {
   const [content, setContent] = useState(initial?.content ?? node.content)
@@ -64,7 +64,7 @@ export function BoardEditor({
       setSaving(false)
       onBusy(false)
     }
-    saved(updated)
+    saved(updated, expanded)
   }
 
   return (
@@ -100,7 +100,7 @@ export function BoardEditor({
             disabled={saving || !changed}
           >
             <Check size={15} />
-            {saving ? 'Saving…' : 'Save board'}
+            {saving ? 'Saving…' : expanded && !changed ? 'Saved' : 'Save board'}
           </button>
         </div>
       </div>

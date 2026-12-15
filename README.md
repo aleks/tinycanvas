@@ -30,7 +30,9 @@ listener local: every connection can read and modify the whole workspace.
    Type a label. Double-click an item to edit its text later.
 3. Choose Arrow, then select the source and destination. Moving or resizing
    an item keeps the arrow attached. Deleting it also removes its connections.
-4. **Save board** (⌘/Ctrl+S) creates a revision. Under **History**, preview a
+4. **Save board** (⌘/Ctrl+S) creates a revision. In full screen, the button
+   changes to **Saved** and you can keep editing. Cancel discards only changes
+   since the last save. Under **History**, preview a
    revision, restore it to the editor and save to keep it as a new version.
 5. Search titles and labels from the sidebar. Drag onto an item to nest, near
    the edge to reorder, or onto the project to return to the root. Right-click,

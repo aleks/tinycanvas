@@ -118,7 +118,7 @@ export function App() {
     window.scrollTo(0, 0)
   }
 
-  function accepted(node?: DocNode, project?: Project, deleted?: boolean) {
+  function applyWrite(node?: DocNode, project?: Project, deleted?: boolean) {
     // Invalidate in-flight reads before applying an accepted write. Never retry writes.
     requestSequence.current++
     setData((old) => ({
@@ -134,6 +134,18 @@ export function App() {
         : old.nodes,
     }))
     dirty.current = false
+  }
+
+  function boardSaved(node: DocNode, keepEditing: boolean) {
+    if (!keepEditing) return accepted(node)
+    applyWrite(node)
+    // Advance the edit baseline without unmounting the canvas or its undo stack.
+    setEditing({ node })
+    void refresh()
+  }
+
+  function accepted(node?: DocNode, project?: Project, deleted?: boolean) {
+    applyWrite(node, project, deleted)
     setEditing(undefined)
     if (node)
       navigate(
@@ -235,7 +247,7 @@ export function App() {
           initial={editing.initial}
           onDirty={onDirty}
           onBusy={onBusy}
-          saved={accepted}
+          saved={boardSaved}
           cancel={() => {
             if (canLeave()) resetEditor()
           }}

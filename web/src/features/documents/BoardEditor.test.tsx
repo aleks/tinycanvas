@@ -53,6 +53,6 @@ it('restores a historical title and canvas only with explicit save at the curren
   )
   expect(save).not.toHaveBeenCalled()
   fireEvent.click(screen.getByRole('button', { name: 'Save board' }))
-  await vi.waitFor(() => expect(saved).toHaveBeenCalledWith({ ...restored, version: 8 }))
+  await vi.waitFor(() => expect(saved).toHaveBeenCalledWith({ ...restored, version: 8 }, false))
   expect(save).toHaveBeenCalledExactlyOnceWith(restored)
 })
