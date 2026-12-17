@@ -28,12 +28,14 @@ lint-go: fmt-check-go
 
 check:
 	node scripts/generate-openapi.mjs --check
+	npm --prefix site run check
 	npm --prefix web run check
 	npm --prefix web run build
 	$(MAKE) lint-go
 	CGO_ENABLED=0 go build -trimpath -ldflags "$(LDFLAGS)" -o tinycanvas .
 	$(MAKE) test
 	npm --prefix web run test:e2e
+	npm --prefix site run test:browser
 
 run:
 	go run .

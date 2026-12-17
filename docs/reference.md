@@ -99,6 +99,10 @@ Subtrees travel intact; restore preserves current parent and order.
 
 ## HTTP API
 
+```sh
+curl http://127.0.0.1:8082/api/workspace
+```
+
 Base URL: `http://127.0.0.1:8082/api`. Requests with a body use
 `Content-Type: application/json`. Unknown fields and trailing JSON are rejected.
 The machine-readable contract is [openapi.json](openapi.json), also served at
@@ -107,6 +111,7 @@ The machine-readable contract is [openapi.json](openapi.json), also served at
 | Method | Path                                       | Input / result                                                             |
 | ------ | ------------------------------------------ | -------------------------------------------------------------------------- |
 | GET    | `/version`                                 | Build `version`, `revision`, `modified`.                                   |
+| GET    | `/openapi.json`                            | OpenAPI 3.1 contract for the HTTP API.                                    |
 | GET    | `/workspace`                               | Complete `{projects, nodes}` snapshot.                                     |
 | GET    | `/projects/{id}`                           | `{project, nodes}` including every nested node in that project.            |
 | POST   | `/projects`                                | `{name}` → created project.                                                |
@@ -147,17 +152,25 @@ concurrency check, not an ownership lock. Project renames do not have a version.
 
 ## MCP
 
-Use Streamable HTTP at `http://127.0.0.1:8082/mcp` while the application runs, or
-start a dedicated stdio process:
+See [agent setup](setup-for-agents.md) for client configuration. Verify with
+`get_workspace` before writing.
+
+### Streamable HTTP
+
+Use `http://127.0.0.1:8082/mcp` while the application runs.
+
+### Stdio
 
 ```sh
-/absolute/path/tinycanvas -mcp-stdio -db /absolute/path/tinycanvas.db
+/absolute/path/to/tinycanvas --mcp-stdio --db /absolute/path/to/boards.db
 ```
 
 Stdio does not listen on HTTP. Stdout contains protocol messages only; diagnostics
 go to stderr. Use absolute paths; connecting to a missing database creates it.
 Use one transport per client/database to avoid duplicate tool catalogs. HTTP is
 stateless JSON Streamable HTTP, not the legacy HTTP+SSE transport.
+
+### Tools
 
 | Tool               | Arguments                                                                 | Result                |
 | ------------------ | ------------------------------------------------------------------------- | --------------------- |

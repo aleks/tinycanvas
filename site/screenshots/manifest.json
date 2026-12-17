@@ -1,0 +1,20 @@
+{
+  "source": "Isolated fictional workspace. No personal application data.",
+  "screenshots": [
+    {
+      "file": "01-board.png",
+      "alt": "Review diagram with three connected shapes and a checklist note.",
+      "caption": "Follow the arrows from draft to publication."
+    },
+    {
+      "file": "02-editor.png",
+      "alt": "Board editor with drawing tools and zoom controls.",
+      "caption": "Add shapes and connect them in the editor."
+    },
+    {
+      "file": "03-full-screen.png",
+      "alt": "Full-screen editor in dark mode.",
+      "caption": "Use the entire window for a larger diagram."
+    }
+  ]
+}

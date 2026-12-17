@@ -1,0 +1,83 @@
+# Static documentation website
+
+This is a standalone TinyCanvas documentation site, not the embedded application.
+It never connects to the app or its database. It uses Node 22.13+ standard-library
+tooling, with no package installation, CDN, analytics or web fonts.
+
+## Build and preview
+
+```sh
+npm --prefix site run build
+npm --prefix site run preview
+# http://127.0.0.1:4175
+```
+
+`npm --prefix site run dev` builds then previews. Set `PORT=4180` for another
+loopback preview port. This does not start, stop, restart or proxy the app on :8082.
+
+The builder reads the authored Markdown under `docs/`, `CONTRIBUTING.md`, this
+README and the generated OpenAPI contract. Edit those sources or `content.mjs`,
+not generated HTML. The deliberately restricted Markdown renderer supports the
+syntax used by these documents and escapes raw HTML. Shared layout is in `build.mjs`;
+styles are in `assets/style.css`. Images come from `screenshots/` and the favicon
+from `web/public/canvas.svg`.
+
+`site/dist` is ignored. The builder only replaces an output with its own regular
+generated-output marker and rejects symlink/unknown outputs. Navigation/assets use
+relative paths so the same build works at a domain root or a project subpath.
+
+## Authoring
+
+Use the same file names and sections across TinyApps. Edit the local guides in
+`docs/`. The HTTP API and MCP pages select `## HTTP API`, `## MCP` and
+`## Safe agent use` from `docs/reference.md`. Keep those headings stable.
+Use short sentences, active voice and exact API names. Start with a read-only
+example. Explain write conflicts and recovery before destructive procedures.
+
+`app.mjs` holds product settings, including the expected MCP tool count. Update
+that count when the tool list changes. Keep the builder, renderer, navigation, CSS
+and preview server portable. Each checkout must work without sibling repositories.
+Use `npm --prefix web ci` and `npm --prefix web exec -- playwright install chromium`
+before the browser checks. Set `SITE_SCREENSHOTS` to save visual review captures.
+
+## Verify
+
+```sh
+npm --prefix site run check
+npm --prefix site run test:browser
+```
+
+Node checks validate links/anchors, assets, tool/contract documentation, source
+Markdown links, deterministic output, ownership guards, skill catalog and preview
+behavior. Browser checks use the frontend's Playwright installation: run
+`npm --prefix web ci` and install Chromium first. They cover every page at root
+and `/tinycanvas/`, light/dark mode, desktop and 320/390-pixel widths, keyboard navigation,
+image loading and horizontal overflow. They run isolated static servers only.
+Both commands are part of `make check` and CI.
+
+## Screenshots
+
+Build the app, then run `npm --prefix site run capture` to regenerate the committed
+source screenshots and manifest. The capture script starts its own temporary database
+and dynamic-port app server, inserts a fictional board through the API, and
+cleans up only those resources. It never uses the user's workspace or running server.
+Review images and alt text before committing. Do not confuse generated browser-test
+artifacts with the intentionally committed source screenshots.
+
+## Publish only static output
+
+No deployment workflow is enabled. After approval, build and publish only the
+contents of `site/dist/`. Keep its directory structure. Do not publish the repository,
+SQLite files, the application binary or a live server. No SPA fallback rule is needed.
+
+Set `SITE_URL=https://your-host.example/docs/` when building to add canonical and
+Open Graph URLs. Without it, no deployment URL is invented. The value must use HTTP(S)
+without credentials, query or fragment. For GitHub Pages, select the intended repository
+and Pages source deliberately; deployment is a separate user-approved change.
+
+## Agent downloads
+
+The build includes raw documentation under `assets/docs/`, `openapi.json`, `llms.txt`,
+downloadable skills and a versioned OpenCode-compatible `skills/index.json` catalog.
+Nothing installs itself. See the setup guide before configuring a client. Installing
+a skill does not grant or restrict database access.

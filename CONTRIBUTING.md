@@ -15,3 +15,9 @@
   sequential: the compiler embeds `web/dist` in the binary. Commit sources,
   tests, docs, lockfiles and built assets together using conventional commits.
   Leave local databases, binaries, dependencies and browser traces out of Git.
+
+## Documentation
+
+Update the guides, API/MCP reference and agent templates with behavior changes.
+Follow the [site guide](site/README.md). Run `npm --prefix site run check` and
+`npm --prefix site run test:browser` before handoff.
