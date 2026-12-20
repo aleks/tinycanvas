@@ -2,6 +2,7 @@ export const app = {
   mcpDirectory: 'internal/mcpserver',
   toolCount: 13,
   id: 'tinycanvas',
+  siteURL: 'https://aleks.github.io/tinycanvas/',
   name: 'TinyCanvas',
   icon: 'canvas.svg',
   port: 4175,
